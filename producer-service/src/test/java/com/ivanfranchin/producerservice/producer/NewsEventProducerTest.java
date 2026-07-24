@@ -22,7 +22,7 @@ import com.ivanfranchin.producerservice.news.event.Country;
 import com.ivanfranchin.producerservice.news.event.News;
 import com.ivanfranchin.producerservice.news.event.NewsType;
 
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 class NewsEventProducerTest {
 
@@ -37,12 +37,12 @@ class NewsEventProducerTest {
       NewsEventProducer newsEventProducer = context.getBean(NewsEventProducer.class);
       newsEventProducer.send(news).subscribe();
 
-      ObjectMapper objectMapper = context.getBean(ObjectMapper.class);
+      JsonMapper jsonMapper = context.getBean(JsonMapper.class);
       OutputDestination outputDestination = context.getBean(OutputDestination.class);
 
       Message<byte[]> outputMessage = outputDestination.receive(0, bindingName);
       MessageHeaders headers = outputMessage.getHeaders();
-      News payload = objectMapper.readValue(outputMessage.getPayload(), News.class);
+      News payload = jsonMapper.readValue(outputMessage.getPayload(), News.class);
 
       assertThat(headers.get(MessageHeaders.CONTENT_TYPE))
           .isEqualTo(MediaType.APPLICATION_JSON_VALUE);

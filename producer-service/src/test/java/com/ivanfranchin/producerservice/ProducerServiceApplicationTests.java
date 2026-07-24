@@ -26,7 +26,7 @@ import com.ivanfranchin.producerservice.news.event.News;
 import com.ivanfranchin.producerservice.news.event.NewsType;
 
 import reactor.core.publisher.Mono;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @AutoConfigureWebTestClient
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
@@ -37,7 +37,7 @@ class ProducerServiceApplicationTests {
 
   @Autowired private OutputDestination outputDestination;
 
-  @Autowired private ObjectMapper objectMapper;
+  @Autowired private JsonMapper jsonMapper;
 
   @ParameterizedTest
   @MethodSource("provideTestPublishNews")
@@ -65,7 +65,7 @@ class ProducerServiceApplicationTests {
     assertThat(outputMessage.getHeaders().get(MessageHeaders.CONTENT_TYPE))
         .isEqualTo(MediaType.APPLICATION_JSON_VALUE);
 
-    News news = objectMapper.readValue(outputMessage.getPayload(), News.class);
+    News news = jsonMapper.readValue(outputMessage.getPayload(), News.class);
     assertThat(news).isNotNull();
     assertThat(news.id()).isNotNull();
     assertThat(news.type()).isEqualTo(request.type());
