@@ -2,9 +2,12 @@ package com.ivanfranchin.producerservice;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.ivanfranchin.producerservice.news.dto.CreateNewsRequest;
+import com.ivanfranchin.producerservice.news.event.Country;
+import com.ivanfranchin.producerservice.news.event.News;
+import com.ivanfranchin.producerservice.news.event.NewsType;
 import java.io.IOException;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -19,12 +22,6 @@ import org.springframework.http.MediaType;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageHeaders;
 import org.springframework.test.web.reactive.server.WebTestClient;
-
-import com.ivanfranchin.producerservice.news.dto.CreateNewsRequest;
-import com.ivanfranchin.producerservice.news.event.Country;
-import com.ivanfranchin.producerservice.news.event.News;
-import com.ivanfranchin.producerservice.news.event.NewsType;
-
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.json.JsonMapper;
 

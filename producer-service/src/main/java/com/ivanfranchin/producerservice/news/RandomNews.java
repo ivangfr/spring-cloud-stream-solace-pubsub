@@ -1,15 +1,13 @@
 package com.ivanfranchin.producerservice.news;
 
+import com.ivanfranchin.producerservice.news.event.Country;
+import com.ivanfranchin.producerservice.news.event.News;
+import com.ivanfranchin.producerservice.news.event.NewsType;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-
 import org.springframework.stereotype.Component;
-
-import com.ivanfranchin.producerservice.news.event.Country;
-import com.ivanfranchin.producerservice.news.event.News;
-import com.ivanfranchin.producerservice.news.event.NewsType;
 
 @Component
 public class RandomNews {

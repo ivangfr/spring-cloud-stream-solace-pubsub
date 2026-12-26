@@ -2,6 +2,8 @@ package com.ivanfranchin.consumerservice.consumer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.ivanfranchin.consumerservice.ConsumerServiceApplication;
+import com.ivanfranchin.consumerservice.news.News;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.WebApplicationType;
@@ -13,9 +15,6 @@ import org.springframework.cloud.stream.binder.test.TestChannelBinderConfigurati
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
-
-import com.ivanfranchin.consumerservice.ConsumerServiceApplication;
-import com.ivanfranchin.consumerservice.news.News;
 
 @ExtendWith(OutputCaptureExtension.class)
 class NewsConsumerTest {

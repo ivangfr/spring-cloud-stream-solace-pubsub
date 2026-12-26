@@ -236,6 +236,11 @@ In a terminal, make sure you are inside the `spring-cloud-stream-solace-pubsub` 
   ./mvnw clean test --projects consumer-service
   ```
 
+- Alternatively, to run all tests at once:
+  ```
+  ./mvnw clean test
+  ```
+
 ## Cleanup
 
 To remove the Docker images created by this project, go to a terminal and, inside the `spring-cloud-stream-solace-pubsub` root folder, run the following script:

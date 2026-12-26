@@ -1,10 +1,9 @@
 package com.ivanfranchin.producerservice.news.dto;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
 import com.ivanfranchin.producerservice.news.event.Country;
 import com.ivanfranchin.producerservice.news.event.NewsType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public record CreateNewsRequest(
     @NotNull NewsType type,

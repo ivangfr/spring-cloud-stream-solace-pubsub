@@ -1,7 +1,6 @@
 package com.ivanfranchin.producerservice.config;
 
 import java.util.Map;
-
 import org.springframework.boot.web.error.ErrorAttributeOptions;
 import org.springframework.boot.web.error.ErrorAttributeOptions.Include;
 import org.springframework.boot.webflux.error.DefaultErrorAttributes;

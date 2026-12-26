@@ -2,12 +2,11 @@ package com.ivanfranchin.producerservice.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import org.junit.jupiter.api.Test;
-
 import com.ivanfranchin.producerservice.news.RandomNews;
 import com.ivanfranchin.producerservice.news.event.Country;
 import com.ivanfranchin.producerservice.news.event.News;
 import com.ivanfranchin.producerservice.news.event.NewsType;
+import org.junit.jupiter.api.Test;
 
 class RandomNewsTest {
 

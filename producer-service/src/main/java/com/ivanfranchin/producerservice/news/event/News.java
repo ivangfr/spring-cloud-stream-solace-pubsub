@@ -1,8 +1,7 @@
 package com.ivanfranchin.producerservice.news.event;
 
-import java.util.UUID;
-
 import com.ivanfranchin.producerservice.news.dto.CreateNewsRequest;
+import java.util.UUID;
 
 public record News(String id, NewsType type, Country country, String city, String title) {
 

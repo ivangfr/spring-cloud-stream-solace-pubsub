@@ -6,8 +6,15 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.ivanfranchin.producerservice.news.NewsController;
+import com.ivanfranchin.producerservice.news.NewsEventProducer;
+import com.ivanfranchin.producerservice.news.RandomNews;
+import com.ivanfranchin.producerservice.news.dto.CreateNewsRequest;
+import com.ivanfranchin.producerservice.news.dto.CreateRandomNewsRequest;
+import com.ivanfranchin.producerservice.news.event.Country;
+import com.ivanfranchin.producerservice.news.event.News;
+import com.ivanfranchin.producerservice.news.event.NewsType;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -18,16 +25,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.reactive.server.WebTestClient;
-
-import com.ivanfranchin.producerservice.news.NewsController;
-import com.ivanfranchin.producerservice.news.NewsEventProducer;
-import com.ivanfranchin.producerservice.news.RandomNews;
-import com.ivanfranchin.producerservice.news.dto.CreateNewsRequest;
-import com.ivanfranchin.producerservice.news.dto.CreateRandomNewsRequest;
-import com.ivanfranchin.producerservice.news.event.Country;
-import com.ivanfranchin.producerservice.news.event.News;
-import com.ivanfranchin.producerservice.news.event.NewsType;
-
 import reactor.core.publisher.Mono;
 
 @ExtendWith(SpringExtension.class)

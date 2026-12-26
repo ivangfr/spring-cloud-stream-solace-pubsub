@@ -3,8 +3,12 @@ package com.ivanfranchin.producerservice.producer;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.cloud.stream.binder.test.TestChannelBinderConfiguration.getCompleteConfiguration;
 
+import com.ivanfranchin.producerservice.ProducerServiceApplication;
+import com.ivanfranchin.producerservice.news.NewsEventProducer;
+import com.ivanfranchin.producerservice.news.event.Country;
+import com.ivanfranchin.producerservice.news.event.News;
+import com.ivanfranchin.producerservice.news.event.NewsType;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -15,13 +19,6 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.http.MediaType;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageHeaders;
-
-import com.ivanfranchin.producerservice.ProducerServiceApplication;
-import com.ivanfranchin.producerservice.news.NewsEventProducer;
-import com.ivanfranchin.producerservice.news.event.Country;
-import com.ivanfranchin.producerservice.news.event.News;
-import com.ivanfranchin.producerservice.news.event.NewsType;
-
 import tools.jackson.databind.json.JsonMapper;
 
 class NewsEventProducerTest {
