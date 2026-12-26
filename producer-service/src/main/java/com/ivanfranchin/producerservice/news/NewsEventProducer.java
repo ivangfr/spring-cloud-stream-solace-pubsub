@@ -20,12 +20,11 @@ public class NewsEventProducer {
 
   public Mono<News> send(News news) {
     return Mono.just(news)
-        .doOnNext(
-            news1 -> {
-              String topic = getTopic(news1);
-              streamBridge.send(topic, news1);
-              log.info("Sent '{}' to topic '{}'", news1, topic);
-            });
+        .doOnNext(news1 -> {
+          String topic = getTopic(news1);
+          streamBridge.send(topic, news1);
+          log.info("Sent '{}' to topic '{}'", news1, topic);
+        });
   }
 
   private String getTopic(News news) {

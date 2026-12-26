@@ -1,7 +1,7 @@
 services:
 
   solace:
-    image: 'solace/solace-pubsub-standard:10.26.2'
+    image: 'solace/solace-pubsub-standard:10.26.12'
     container_name: 'solace'
     shm_size: '1g'
     restart: unless-stopped

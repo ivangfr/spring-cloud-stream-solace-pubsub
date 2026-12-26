@@ -48,14 +48,13 @@ class ProducerServiceApplicationTests {
         .expectStatus()
         .isCreated()
         .expectBody(News.class)
-        .value(
-            news -> {
-              assertThat(news.id()).isNotNull();
-              assertThat(news.type()).isEqualTo(request.type());
-              assertThat(news.country()).isEqualTo(request.country());
-              assertThat(news.city()).isEqualTo(request.city());
-              assertThat(news.title()).isEqualTo(request.title());
-            });
+        .value(news -> {
+          assertThat(news.id()).isNotNull();
+          assertThat(news.type()).isEqualTo(request.type());
+          assertThat(news.country()).isEqualTo(request.country());
+          assertThat(news.city()).isEqualTo(request.city());
+          assertThat(news.title()).isEqualTo(request.title());
+        });
 
     Message<byte[]> outputMessage = outputDestination.receive(0, bindingName);
     assertThat(outputMessage).isNotNull();
