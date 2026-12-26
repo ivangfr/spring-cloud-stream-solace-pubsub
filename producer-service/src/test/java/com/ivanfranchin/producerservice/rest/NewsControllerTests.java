@@ -29,7 +29,7 @@ import reactor.core.publisher.Mono;
 
 @ExtendWith(SpringExtension.class)
 @WebFluxTest(NewsController.class)
-class NewsControllerTest {
+class NewsControllerTests {
 
   @Autowired private WebTestClient webTestClient;
 
@@ -53,14 +53,13 @@ class NewsControllerTest {
         .expectStatus()
         .isCreated()
         .expectBody(News.class)
-        .value(
-            news -> {
-              assertThat(news.id()).isNotNull();
-              assertThat(news.type()).isEqualTo(request.type());
-              assertThat(news.country()).isEqualTo(request.country());
-              assertThat(news.city()).isEqualTo(request.city());
-              assertThat(news.title()).isEqualTo(request.title());
-            });
+        .value(news -> {
+          assertThat(news.id()).isNotNull();
+          assertThat(news.type()).isEqualTo(request.type());
+          assertThat(news.country()).isEqualTo(request.country());
+          assertThat(news.city()).isEqualTo(request.city());
+          assertThat(news.title()).isEqualTo(request.title());
+        });
   }
 
   private static Stream<Arguments> provideTestPublishNews() {

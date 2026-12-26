@@ -17,7 +17,7 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 
 @ExtendWith(OutputCaptureExtension.class)
-class NewsConsumerTest {
+class NewsConsumerTests {
 
   @Test
   void testNewsSubscribingAllNewsFromBrazil(CapturedOutput output) {

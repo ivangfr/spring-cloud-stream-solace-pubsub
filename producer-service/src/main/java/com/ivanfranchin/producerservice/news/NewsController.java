@@ -30,7 +30,7 @@ public class NewsController {
   @ResponseStatus(HttpStatus.CREATED)
   @PostMapping
   public Mono<News> publishNews(@Valid @RequestBody CreateNewsRequest request) {
-    return newsEventProducer.send(News.fromCreateNewsRequest(request));
+    return newsEventProducer.send(request.toDomain());
   }
 
   @ResponseStatus(HttpStatus.CREATED)

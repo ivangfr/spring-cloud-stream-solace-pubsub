@@ -21,7 +21,7 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageHeaders;
 import tools.jackson.databind.json.JsonMapper;
 
-class NewsEventProducerTest {
+class NewsEventProducerTests {
 
   @ParameterizedTest
   @MethodSource("provideTestSendNews")
